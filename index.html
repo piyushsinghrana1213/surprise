@@ -2918,112 +2918,140 @@
       }
     });
    </script>
-    <!-- Daylight Garden & Butterflies Theme -->
+    <!-- Final Question Box (Before Footer) -->
 <style>
-  html, body {
-    background: linear-gradient(180deg, #bce3fa 0%, #e6f5ff 38%, #fef9e7 68%, #cbe6b8 88%, #8bc379 100%) fixed !important;
-    color: #1f3b2c !important;
+  #final-q-section {
+    max-width: 650px;
+    margin: 60px auto 80px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
   }
-
-  /* Make main headings easy to read in daylight */
-  h1, h2, h3, .hero-subtitle, section > p {
-    color: #1d3c2b !important;
-    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.7) !important;
+  .final-q-card {
+    background: rgba(255, 250, 240, 0.96);
+    border: 2px solid #d4af37;
+    border-radius: 22px;
+    padding: 40px 26px;
+    text-align: center;
+    color: #2b2118;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
   }
-
-  /* Soft glowing sun in the top-left corner */
-  #garden-sun {
-    position: fixed;
-    top: -60px;
-    left: -60px;
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 244, 184, 0.95) 0%, rgba(255, 224, 130, 0.45) 45%, rgba(255, 224, 130, 0) 75%);
-    pointer-events: none;
-    z-index: 0;
+  .final-q-card h2 {
+    margin: 0 0 10px;
+    font-size: 1.85rem;
+    color: #2b2118 !important;
+    text-shadow: none !important;
   }
-
-  /* Soft rolling garden hills at the bottom */
-  #garden-hills {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 140px;
-    background:
-      radial-gradient(ellipse 60% 90px at 20% 100%, rgba(121, 181, 101, 0.55) 0%, transparent 70%),
-      radial-gradient(ellipse 70% 110px at 80% 100%, rgba(98, 161, 82, 0.5) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
+  .final-q-note {
+    margin: 0 0 28px;
+    font-size: 1rem;
+    font-style: italic;
+    color: #7c5c3b !important;
   }
-
-  /* Flying butterflies */
-  .garden-butterfly {
-    position: fixed;
-    pointer-events: none;
-    z-index: 50;
-    will-change: transform;
+  .final-q-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    min-height: 95px;
+    position: relative;
+    flex-wrap: wrap;
   }
-
-  .butterfly-wings {
-    display: inline-block;
-    animation: flapWings 0.35s ease-in-out infinite alternate;
-    transform-origin: center;
+  .final-q-yes, .final-q-no {
+    padding: 13px 34px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, background 0.2s ease;
   }
-
-  @keyframes flapWings {
-    0%   { transform: scaleX(1) scaleY(1); }
-    100% { transform: scaleX(0.35) scaleY(1.08); }
+  .final-q-yes {
+    background: #2b2118;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(43, 33, 24, 0.25);
   }
-
-  @keyframes flyAcross {
-    0%   { transform: translate(-10vw, 0px) rotate(8deg); opacity: 0; }
-    10%  { opacity: 0.95; }
-    25%  { transform: translate(22vw, -45px) rotate(-6deg); }
-    50%  { transform: translate(52vw, 25px) rotate(10deg); }
-    75%  { transform: translate(82vw, -35px) rotate(-8deg); }
-    90%  { opacity: 0.95; }
-    100% { transform: translate(115vw, 10px) rotate(6deg); opacity: 0; }
+  .final-q-yes:hover {
+    transform: scale(1.08);
+    background: #423225;
+  }
+  .final-q-no {
+    background: #ffffff;
+    color: #2b2118;
+    border: 1.5px solid #2b2118;
+    position: relative;
+  }
+  #final-q-reply {
+    display: none;
+    margin-top: 22px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #b45309 !important;
   }
 </style>
 
 <script>
   (function () {
-    // Add glowing sun & garden hills
-    const sun = document.createElement('div');
-    sun.id = 'garden-sun';
-    document.body.prepend(sun);
+    const section = document.createElement('section');
+    section.id = 'final-q-section';
+    section.innerHTML = `
+      <div class="final-q-card">
+        <h2>Will U Be Mine Always Baby</h2>
+        <p class="final-q-note">*Try not to click on No</p>
+        <div class="final-q-buttons">
+          <button type="button" class="final-q-yes" id="final-q-yes">Yes ❤️</button>
+          <button type="button" class="final-q-no" id="final-q-no">No</button>
+        </div>
+        <div id="final-q-reply">Yay! Forever &amp; always mine 💖✨</div>
+      </div>
+    `;
 
-    const hills = document.createElement('div');
-    hills.id = 'garden-hills';
-    document.body.prepend(hills);
-
-    // Spawn 12 colorful flapping butterflies
-    const colors = ['#f59e0b', '#ec4899', '#a855f7', '#38bdf8', '#fb7185', '#facc15'];
-    for (let i = 0; i < 12; i++) {
-      const b = document.createElement('div');
-      b.className = 'garden-butterfly';
-      const color = colors[i % colors.length];
-      const size = 22 + Math.random() * 16;
-      const topPos = 10 + Math.random() * 75;
-      const duration = 14 + Math.random() * 14;
-      const delay = -(Math.random() * 20);
-
-      b.style.top = topPos + 'vh';
-      b.style.left = '0';
-      b.style.animation = `flyAcross ${duration}s linear ${delay}s infinite`;
-
-      b.innerHTML = `
-        <span class="butterfly-wings">
-          <svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none">
-            <path d="M16 15 C11 5, 2 6, 4 14 C5 18, 11 18, 15 17 C10 19, 6 24, 10 27 C13 29, 16 24, 16 19 Z" fill="${color}" opacity="0.9"/>
-            <path d="M16 15 C21 5, 30 6, 28 14 C27 18, 21 18, 17 17 C22 19, 26 24, 22 27 C19 29, 16 24, 16 19 Z" fill="${color}" opacity="0.9"/>
-            <ellipse cx="16" cy="17" rx="1.3" ry="6" fill="#3b2f2f"/>
-          </svg>
-        </span>`;
-      document.body.appendChild(b);
+    // Insert right before the footer
+    const footer = document.querySelector('footer');
+    if (footer && footer.parentNode) {
+      footer.parentNode.insertBefore(section, footer);
+    } else {
+      document.body.appendChild(section);
     }
+
+    const yesBtn = document.getElementById('final-q-yes');
+    const noBtn = document.getElementById('final-q-no');
+    const reply = document.getElementById('final-q-reply');
+    const teases = ['No', 'Nice try 😜', 'Nope!', 'Missed me!', 'Click Yes ❤️', 'Not allowed!'];
+    let count = 0;
+
+    function dodgeNo(e) {
+      e.preventDefault();
+      count = (count + 1) % teases.length;
+      noBtn.textContent = teases[count];
+      const x = (Math.random() - 0.5) * 180;
+      const y = (Math.random() - 0.5) * 70;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeNo);
+    noBtn.addEventListener('touchstart', dodgeNo, { passive: false });
+    noBtn.addEventListener('click', dodgeNo);
+
+    yesBtn.addEventListener('click', function () {
+      reply.style.display = 'block';
+      noBtn.style.display = 'none';
+      yesBtn.textContent = 'Locked In Forever 💍❤️';
+
+      const hearts = ['❤️', '💖', '💕', '✨', '💛'];
+      for (let i = 0; i < 30; i++) {
+        const h = document.createElement('div');
+        h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        h.style.cssText = `position:fixed;left:${Math.random() * 100}vw;top:-30px;font-size:${18 + Math.random() * 20}px;z-index:999999;pointer-events:none;transition:transform ${2 + Math.random() * 2}s linear,opacity 2.5s ease-in;`;
+        document.body.appendChild(h);
+        setTimeout(() => {
+          h.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`;
+          h.style.opacity = '0';
+        }, 20);
+        setTimeout(() => h.remove(), 4500);
+      }
+    });
   })();
 </script>
   </body>
