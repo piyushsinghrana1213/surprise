@@ -1,0 +1,6 @@
+{
+  "name": "Happy 1st Anniversary, Gicchu",
+  "description": "A dreamy starry-night 1st anniversary website from Piyuu to Gicchu, complete with a live counter, interactive love letter, Polaroid memories, 12 monthly reasons, and an anniversary voucher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
