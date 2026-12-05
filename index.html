@@ -3054,5 +3054,137 @@
     });
   })();
 </script>
+    <!-- Secret Passcode Lock Screen -->
+<style>
+  #passcode-1215 {
+    position: fixed;
+    inset: 0;
+    z-index: 9999999;
+    background: radial-gradient(circle at top, #1b2a4a 0%, #0b132b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.5s ease;
+  }
+  #passcode-overlay.unlocked {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .passcode-card {
+    background: rgba(255, 250, 240, 0.96);
+    border: 2px solid #d4af37;
+    border-radius: 22px;
+    padding: 36px 28px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    color: #2b2118;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  }
+  .passcode-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+    color: #2b2118 !important;
+    text-shadow: none !important;
+  }
+  .passcode-card p {
+    margin: 0 0 22px;
+    font-size: 0.98rem;
+    color: #6b5344 !important;
+  }
+  #passcode-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid #d4af37;
+    font-size: 1.05rem;
+    text-align: center;
+    outline: none;
+    margin-bottom: 14px;
+    background: #fff;
+    color: #2b2118;
+  }
+  #passcode-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 999px;
+    border: none;
+    background: #2b2118;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  #passcode-btn:hover {
+    background: #423225;
+    transform: scale(1.02);
+  }
+  #passcode-error {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    color: #b91c1c;
+    min-height: 20px;
+  }
+  @keyframes shakeCard {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .shake {
+    animation: shakeCard 0.3s ease;
+  }
+</style>
+
+<script>
+  (function () {
+    // CHANGE THIS TO YOUR SECRET PASSCODE (letters or numbers, not case-sensitive)
+    const SECRET_PASSCODE = '0612';
+
+    if (sessionStorage.getItem('siteUnlocked') === 'true') return;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'passcode-overlay';
+    overlay.innerHTML = `
+      <div class="passcode-card" id="passcode-card">
+        <h2>Private Surprise 🔒</h2>
+        <p>Enter our secret passcode to open this page.</p>
+        <input type="password" id="passcode-input" placeholder="Enter passcode..." autocomplete="off" />
+        <button type="button" id="passcode-btn">Unlock ❤️</button>
+        <div id="passcode-error"></div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+
+    const input = document.getElementById('passcode-input');
+    const btn = document.getElementById('passcode-btn');
+    const err = document.getElementById('passcode-error');
+    const card = document.getElementById('passcode-card');
+
+    function checkCode() {
+      if (input.value.trim().toLowerCase() === SECRET_PASSCODE.toLowerCase()) {
+        sessionStorage.setItem('siteUnlocked', 'true');
+        document.body.style.overflow = '';
+        overlay.classList.add('unlocked');
+        setTimeout(() => overlay.remove(), 500);
+      } else {
+        err.textContent = 'Oops, wrong passcode! Try again.';
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    btn.addEventListener('click', checkCode);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') checkCode();
+    });
+  })();
+</script>
   </body>
 </html>
