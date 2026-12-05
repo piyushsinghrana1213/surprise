@@ -2310,7 +2310,7 @@
           </div>
 
           <div class="voucher-actions">
-            <button type="button" id="celebrate-again-btn" class="voucher-btn-primary"> oneclick="showerHearts()">
+            <button type="button" id="celebrate-again-btn" class="voucher-btn-primary">
               Shower More Hearts
             </button>
             <button type="button" id="voucher-done-btn" class="voucher-btn-ghost">
@@ -2904,28 +2904,6 @@
         }
       })();
     </script>
-function showerHearts() {
-  const hearts = ['❤️', '💖', '💕', '✨', '💛'];
-  for (let i = 0; i < 30; i++) {
-    const heart = document.createElement('div');
-    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-    heart.style.position = 'fixed';
-    heart.style.left = Math.random() * 100 + 'vw';
-    heart.style.top = '-30px';
-    heart.style.fontSize = (18 + Math.random() * 20) + 'px';
-    heart.style.zIndex = '99999';
-    heart.style.pointerEvents = 'none';
-    heart.style.transition = `transform ${2 + Math.random() * 2}s linear, opacity 2.5s ease-in`;
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-      heart.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`;
-      heart.style.opacity = '0';
-    }, 20);
-
-    setTimeout(() => heart.remove(), 4500);
-  }
-}
 </script>
   </body>
 </html>
