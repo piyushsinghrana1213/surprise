@@ -2903,7 +2903,21 @@
           revealSections.forEach((el) => el.classList.add('is-visible'));
         }
       })();
+    <script>
+    document.getElementById('celebrate-again-btn').addEventListener('click', function () {
+      const hearts = ['❤️', '💖', '💕', '✨', '💛'];
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('div');
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.cssText = `position:fixed;left:${Math.random()*100}vw;top:-30px;font-size:${18+Math.random()*20}px;z-index:999999;pointer-events:none;transition:transform ${2+Math.random()*2}s linear,opacity 2.5s ease-in;`;
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.style.transform = `translateY(110vh) rotate(${Math.random()*360}deg)`;
+          heart.style.opacity = '0';
+        }, 20);
+        setTimeout(() => heart.remove(), 4500);
+      }
+    });
     </script>
-</script>
   </body>
 </html>
