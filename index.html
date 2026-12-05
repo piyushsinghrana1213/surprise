@@ -3056,7 +3056,7 @@
 </script>
     <!-- Secret Passcode Lock Screen -->
 <style>
-  #passcode-1215 {
+  #passcode-overlay {
     position: fixed;
     inset: 0;
     z-index: 9999999;
@@ -3141,7 +3141,7 @@
 <script>
   (function () {
     // CHANGE THIS TO YOUR SECRET PASSCODE (letters or numbers, not case-sensitive)
-    const SECRET_PASSCODE = '0612';
+    const SECRET_PASSCODE = '1215';
 
     if (sessionStorage.getItem('siteUnlocked') === 'true') return;
 
